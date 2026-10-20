@@ -1,0 +1,351 @@
+2026-03-14 09:00:02 - root - INFO - [32mService starting[0m
+2026-03-14 09:00:03 - root - INFO - [32mVersion: 2.4.1[0m
+2026-03-14 09:00:03 - root - INFO - [32mLog level for console: INFO[0m
+2026-03-14 09:00:06 - root - INFO - [32mLog level for file: DEBUG[0m
+2026-03-14 09:00:07 - root - INFO - [32mRuntime parameter: environment = staging[0m
+2026-03-14 09:00:08 - root - INFO - [32mRuntime parameter: listen_address = 0.0.0.0:8080[0m
+2026-03-14 09:00:09 - root - INFO - [32mRuntime parameter: database_url = postgresql://app@db.example.internal:5432/orders[0m
+2026-03-14 09:00:09 - root - INFO - [32mRuntime parameter: cache_ttl_seconds = 300[0m
+2026-03-14 09:00:12 - root - INFO - [32mRuntime parameter: worker_count = 4[0m
+2026-03-14 09:00:13 - root - INFO - [32mRuntime parameter: data_directory = C:\ProgramData\ExampleApp\data[0m
+2026-03-14 09:00:16 - root - INFO - [32mRuntime parameter: export_file_name_pattern = orders_<region>_<date>_part_<n>.csv[0m
+2026-03-14 09:00:19 - root - INFO - [32mRuntime parameter: retry_policy = exponential(base=2, max_attempts=5)[0m
+2026-03-14 09:00:22 - app.db - DEBUG - [36mOpening connection pool (min=2, max=10)[0m
+2026-03-14 09:00:25 - app.db - INFO - [32mConnected to database 'orders' on db.example.internal:5432[0m
+2026-03-14 09:00:25 - app.cache - INFO - [32mCache warmed: 1,284 products loaded in 0.42 s[0m
+2026-03-14 09:00:27 - app.worker - DEBUG - [36mWorker 1 started (pid 6837)[0m
+2026-03-14 09:00:27 - app.worker - DEBUG - [36mWorker 2 started (pid 2260)[0m
+2026-03-14 09:00:28 - app.worker - DEBUG - [36mWorker 3 started (pid 2767)[0m
+2026-03-14 09:00:30 - app.worker - DEBUG - [36mWorker 4 started (pid 3905)[0m
+2026-03-14 09:00:32 - app.http - INFO - [32mListening on http://0.0.0.0:8080[0m
+2026-03-14 09:00:35 - app.http - INFO - [32m192.0.2.116 "GET /api/orders/94850" 200 227 ms[0m
+2026-03-14 09:00:39 - app.http - INFO - [32m192.0.2.57 "GET /api/orders" 200 161 ms[0m
+2026-03-14 09:00:39 - app.db - DEBUG - [36mQuery executed in 9.0 ms (194 rows)[0m
+2026-03-14 09:00:39 - app.http - INFO - [32m192.0.2.139 "GET /api/products" 200 472 ms[0m
+2026-03-14 09:00:42 - app.worker - ERROR - [31mFailed to process order 496922[0m
+Traceback (most recent call last):
+  File "worker/processor.py", line 118, in process_order
+    invoice = billing.create_invoice(order)
+  File "billing/invoices.py", line 54, in create_invoice
+    tax_rate = TAX_RATES[order.country_code]
+KeyError: 'XK'
+2026-03-14 09:00:42 - app.http - INFO - [32m192.0.2.19 "PUT /health" 200 723 ms[0m
+2026-03-14 09:00:45 - app.db - DEBUG - [36mQuery executed in 65.8 ms (40 rows)[0m
+2026-03-14 09:00:47 - app.http - INFO - [32m192.0.2.43 "GET /api/orders" 200 375 ms[0m
+2026-03-14 09:00:48 - app.http - INFO - [32m192.0.2.164 "DELETE /health" 200 625 ms[0m
+2026-03-14 09:00:49 - app.worker - INFO - [32mOrder 356702 processed: 3 item(s), total 418.26 EUR[0m
+2026-03-14 09:00:51 - app.worker - ERROR - [31mFailed to process order 771088[0m
+Traceback (most recent call last):
+  File "worker/processor.py", line 118, in process_order
+    invoice = billing.create_invoice(order)
+  File "billing/invoices.py", line 54, in create_invoice
+    tax_rate = TAX_RATES[order.country_code]
+KeyError: 'AQ'
+2026-03-14 09:00:52 - app.http - INFO - [32m192.0.2.104 "GET /api/products" 200 325 ms[0m
+2026-03-14 09:00:56 - app.http - INFO - [32m192.0.2.228 "GET /api/customers/95098" 200 407 ms[0m
+2026-03-14 09:00:59 - app.worker - INFO - [32mOrder 249811 processed: 5 item(s), total 129.82 EUR[0m
+2026-03-14 09:01:03 - app.worker - INFO - [32mOrder 375504 processed: 12 item(s), total 527.62 EUR[0m
+2026-03-14 09:01:03 - app.worker - INFO - [32mOrder 479580 processed: 4 item(s), total 896.61 EUR[0m
+2026-03-14 09:01:04 - app.worker - INFO - [32mOrder 195325 processed: 1 item(s), total 774.82 EUR[0m
+2026-03-14 09:01:04 - app.worker - INFO - [32mOrder 930555 processed: 11 item(s), total 382.41 EUR[0m
+2026-03-14 09:01:07 - app.http - WARNING - [33m192.0.2.243 "GET /api/customers/62348" 404 883 ms[0m
+2026-03-14 09:01:09 - app.http - INFO - [32m192.0.2.77 "GET /api/customers/99419" 200 116 ms[0m
+2026-03-14 09:01:09 - app.http - INFO - [32m192.0.2.47 "PUT /api/orders" 404 782 ms[0m
+2026-03-14 09:01:13 - scheduler - INFO - [32mRunning job 'export_daily_report'[0m
+2026-03-14 09:01:16 - app.worker - INFO - [32mOrder 738551 processed: 4 item(s), total 141.63 EUR[0m
+2026-03-14 09:01:17 - app.http - INFO - [32m192.0.2.239 "GET /api/customers/1074" 200 116 ms[0m
+2026-03-14 09:01:18 - scheduler - INFO - [32mRunning job 'export_daily_report'[0m
+2026-03-14 09:01:21 - app.http - INFO - [32m192.0.2.252 "GET /api/customers/11322" 200 72 ms[0m
+2026-03-14 09:01:25 - app.worker - INFO - [32mOrder 231869 processed: 3 item(s), total 594.81 EUR[0m
+2026-03-14 09:01:27 - app.worker - INFO - [32mOrder 377932 processed: 9 item(s), total 784.95 EUR[0m
+2026-03-14 09:01:30 - app.db - WARNING - [33mRetrying payment provider call (attempt 2 of 5)[0m
+2026-03-14 09:01:30 - app.http - WARNING - [33m192.0.2.32 "GET /health" 400 464 ms[0m
+2026-03-14 09:01:33 - app.http - INFO - [32m192.0.2.183 "GET /api/customers/73603" 200 74 ms[0m
+2026-03-14 09:01:35 - app.http - INFO - [32m192.0.2.173 "POST /api/orders" 200 287 ms[0m
+2026-03-14 09:01:37 - app.http - INFO - [32m192.0.2.202 "DELETE /api/orders/95811" 200 250 ms[0m
+2026-03-14 09:01:39 - app.cache - DEBUG - [36mCache hit ratio 73.6% over last 60 s[0m
+2026-03-14 09:01:42 - app.http - INFO - [32m192.0.2.169 "GET /api/products/54883" 201 691 ms[0m
+2026-03-14 09:01:43 - app.http - INFO - [32m192.0.2.51 "GET /api/products/96448" 304 256 ms[0m
+2026-03-14 09:01:45 - app.worker - INFO - [32mOrder 246991 processed: 7 item(s), total 169.03 EUR[0m
+2026-03-14 09:01:48 - app.http - INFO - [32m192.0.2.140 "DELETE /api/orders" 200 669 ms[0m
+2026-03-14 09:01:52 - app.http - INFO - [32m192.0.2.56 "POST /api/orders" 200 494 ms[0m
+2026-03-14 09:01:54 - app.http - INFO - [32m192.0.2.239 "GET /api/orders" 404 273 ms[0m
+2026-03-14 09:01:54 - app.http - INFO - [32m192.0.2.41 "DELETE /health" 200 500 ms[0m
+2026-03-14 09:01:57 - app.http - INFO - [32m192.0.2.14 "POST /api/orders" 201 60 ms[0m
+2026-03-14 09:02:01 - app.worker - INFO - [32mOrder 994141 processed: 9 item(s), total 145.74 EUR[0m
+2026-03-14 09:02:01 - app.worker - INFO - [32mOrder 992697 processed: 3 item(s), total 66.25 EUR[0m
+2026-03-14 09:02:05 - app.db - DEBUG - [36mQuery executed in 20.2 ms (61 rows)[0m
+2026-03-14 09:02:07 - scheduler - INFO - [32mJob 'cleanup_expired_sessions' finished: 37 sessions removed[0m
+2026-03-14 09:02:10 - app.worker - INFO - [32mOrder 749468 processed: 2 item(s), total 379.78 EUR[0m
+2026-03-14 09:02:13 - app.worker - INFO - [32mOrder 431737 processed: 5 item(s), total 187.60 EUR[0m
+2026-03-14 09:02:16 - app.http - INFO - [32m192.0.2.82 "GET /api/products" 200 470 ms[0m
+2026-03-14 09:02:19 - app.db - DEBUG - [36mQuery executed in 6.4 ms (234 rows)[0m
+2026-03-14 09:02:19 - app.db - CRITICAL - [1;31mLost connection to database; reconnecting in 5 s[0m
+2026-03-14 09:02:20 - app.db - INFO - [32mReconnected to database 'orders'[0m
+2026-03-14 09:02:21 - app.worker - INFO - [32mOrder 630458 processed: 5 item(s), total 123.41 EUR[0m
+2026-03-14 09:02:23 - scheduler - INFO - [32mJob 'cleanup_expired_sessions' finished: 37 sessions removed[0m
+2026-03-14 09:02:25 - app.http - INFO - [32m192.0.2.169 "DELETE /api/products/72200" 404 828 ms[0m
+2026-03-14 09:02:26 - app.cache - DEBUG - [36mCache hit ratio 97.1% over last 60 s[0m
+2026-03-14 09:02:26 - app.http - WARNING - [33mConnection pool near capacity: 9 of 10 connections in use[0m
+2026-03-14 09:02:27 - scheduler - INFO - [32mNext run of 'rebuild_search_index' at 02:00[0m
+2026-03-14 09:02:29 - app.http - INFO - [32m192.0.2.69 "POST /api/customers/28607" 201 875 ms[0m
+2026-03-14 09:02:31 - app.worker - INFO - [32mOrder 987204 processed: 1 item(s), total 87.51 EUR[0m
+2026-03-14 09:02:34 - app.cache - DEBUG - [36mCache hit ratio 71.1% over last 60 s[0m
+2026-03-14 09:02:34 - app.http - INFO - [32m192.0.2.4 "DELETE /api/products" 201 576 ms[0m
+2026-03-14 09:02:35 - app.http - INFO - [32m192.0.2.143 "GET /health" 304 598 ms[0m
+2026-03-14 09:02:36 - app.http - INFO - [32m192.0.2.12 "GET /api/orders" 404 883 ms[0m
+2026-03-14 09:02:39 - app.db - DEBUG - [36mQuery executed in 56.8 ms (181 rows)[0m
+2026-03-14 09:02:43 - app.worker - INFO - [32mOrder 526117 processed: 10 item(s), total 675.03 EUR[0m
+2026-03-14 09:02:46 - app.http - WARNING - [33mRetrying payment provider call (attempt 2 of 5)[0m
+2026-03-14 09:02:50 - app.http - INFO - [32m192.0.2.190 "PUT /api/orders/97542" 204 886 ms[0m
+2026-03-14 09:02:51 - app.http - INFO - [32m192.0.2.122 "GET /api/orders/92917" 304 881 ms[0m
+2026-03-14 09:02:51 - app.http - INFO - [32m192.0.2.59 "GET /api/products/46830" 204 235 ms[0m
+2026-03-14 09:02:54 - app.db - DEBUG - [36mQuery executed in 34.1 ms (142 rows)[0m
+2026-03-14 09:02:56 - app.http - INFO - [32m192.0.2.139 "GET /api/products" 200 865 ms[0m
+2026-03-14 09:02:56 - app.http - WARNING - [33mConnection pool near capacity: 9 of 10 connections in use[0m
+2026-03-14 09:02:58 - app.worker - INFO - [32mOrder 378361 processed: 1 item(s), total 101.90 EUR[0m
+2026-03-14 09:03:01 - app.http - INFO - [32m192.0.2.232 "GET /api/products" 200 396 ms[0m
+2026-03-14 09:03:03 - app.http - INFO - [32m192.0.2.139 "GET /api/orders" 200 827 ms[0m
+2026-03-14 09:03:04 - app.db - DEBUG - [36mQuery executed in 63.1 ms (343 rows)[0m
+2026-03-14 09:03:07 - app.http - INFO - [32m192.0.2.33 "DELETE /api/orders" 200 870 ms[0m
+2026-03-14 09:03:08 - scheduler - INFO - [32mNext run of 'rebuild_search_index' at 02:00[0m
+2026-03-14 09:03:10 - app.db - DEBUG - [36mQuery executed in 27.9 ms (356 rows)[0m
+2026-03-14 09:03:11 - app.worker - INFO - [32mOrder 301158 processed: 7 item(s), total 599.44 EUR[0m
+2026-03-14 09:03:14 - app.db - DEBUG - [36mQuery executed in 76.8 ms (315 rows)[0m
+2026-03-14 09:03:16 - app.http - INFO - [32m192.0.2.150 "GET /api/customers/1053" 200 806 ms[0m
+2026-03-14 09:03:19 - app.db - DEBUG - [36mQuery executed in 39.7 ms (226 rows)[0m
+2026-03-14 09:03:21 - app.http - INFO - [32m192.0.2.171 "GET /api/products/97463" 200 529 ms[0m
+2026-03-14 09:03:22 - app.worker - INFO - [32mOrder 197923 processed: 4 item(s), total 606.48 EUR[0m
+2026-03-14 09:03:23 - app.cache - DEBUG - [36mCache hit ratio 71.7% over last 60 s[0m
+2026-03-14 09:03:25 - app.worker - ERROR - [31mFailed to process order 740967[0m
+Traceback (most recent call last):
+  File "worker/processor.py", line 118, in process_order
+    invoice = billing.create_invoice(order)
+  File "billing/invoices.py", line 54, in create_invoice
+    tax_rate = TAX_RATES[order.country_code]
+KeyError: 'XK'
+2026-03-14 09:03:26 - app.http - INFO - [32m192.0.2.104 "GET /health" 201 508 ms[0m
+2026-03-14 09:03:30 - app.http - INFO - [32m192.0.2.47 "POST /health" 204 226 ms[0m
+2026-03-14 09:03:30 - app.db - WARNING - [33mProduct 48213 has negative stock (-2); clamping to 0[0m
+2026-03-14 09:03:33 - app.worker - INFO - [32mOrder 989545 processed: 2 item(s), total 413.07 EUR[0m
+2026-03-14 09:03:37 - app.worker - INFO - [32mOrder 656932 processed: 9 item(s), total 537.33 EUR[0m
+2026-03-14 09:03:40 - app.db - DEBUG - [36mQuery executed in 37.8 ms (417 rows)[0m
+2026-03-14 09:03:43 - scheduler - INFO - [32mJob 'export_daily_report' finished: orders_eu_2026-03-13_part_1.csv[0m
+2026-03-14 09:03:47 - scheduler - INFO - [32mJob 'export_daily_report' finished: orders_eu_2026-03-13_part_1.csv[0m
+2026-03-14 09:03:50 - app.http - INFO - [32m192.0.2.72 "GET /api/products/59991" 200 654 ms[0m
+2026-03-14 09:03:51 - app.db - DEBUG - [36mQuery executed in 41.3 ms (122 rows)[0m
+2026-03-14 09:03:52 - app.http - INFO - [32m192.0.2.22 "GET /health" 200 555 ms[0m
+2026-03-14 09:03:53 - app.http - INFO - [32m192.0.2.106 "GET /api/products/91957" 200 426 ms[0m
+2026-03-14 09:03:55 - app.worker - INFO - [32mOrder 535970 processed: 1 item(s), total 189.90 EUR[0m
+2026-03-14 09:03:57 - app.http - INFO - [32m192.0.2.99 "GET /api/customers/92163" 304 591 ms[0m
+2026-03-14 09:04:00 - app.http - INFO - [32m192.0.2.141 "PUT /api/products" 200 754 ms[0m
+2026-03-14 09:04:02 - app.worker - INFO - [32mOrder 331251 processed: 8 item(s), total 201.16 EUR[0m
+2026-03-14 09:04:05 - app.worker - INFO - [32mOrder 507746 processed: 6 item(s), total 602.97 EUR[0m
+2026-03-14 09:04:08 - app.http - INFO - [32m192.0.2.153 "DELETE /api/orders/62261" 200 405 ms[0m
+2026-03-14 09:04:08 - app.db - DEBUG - [36mQuery executed in 7.4 ms (219 rows)[0m
+2026-03-14 09:04:08 - scheduler - INFO - [32mJob 'cleanup_expired_sessions' finished: 37 sessions removed[0m
+2026-03-14 09:04:11 - app.http - INFO - [32m192.0.2.73 "GET /api/products" 200 390 ms[0m
+2026-03-14 09:04:15 - app.worker - WARNING - [33mConnection pool near capacity: 9 of 10 connections in use[0m
+2026-03-14 09:04:17 - app.http - ERROR - [31m192.0.2.59 "GET /api/orders" 500 360 ms[0m
+2026-03-14 09:04:18 - app.http - INFO - [32m192.0.2.161 "POST /health" 200 22 ms[0m
+2026-03-14 09:04:20 - app.http - WARNING - [33m192.0.2.181 "GET /api/products/88747" 404 478 ms[0m
+2026-03-14 09:04:21 - app.http - WARNING - [33m192.0.2.150 "POST /api/customers/99032" 404 112 ms[0m
+2026-03-14 09:04:22 - app.worker - INFO - [32mOrder 493537 processed: 7 item(s), total 846.67 EUR[0m
+2026-03-14 09:04:25 - app.http - INFO - [32m192.0.2.219 "GET /health" 201 310 ms[0m
+2026-03-14 09:04:26 - app.worker - INFO - [32mOrder 226935 processed: 10 item(s), total 704.67 EUR[0m
+2026-03-14 09:04:29 - app.worker - INFO - [32mOrder 793655 processed: 6 item(s), total 66.64 EUR[0m
+2026-03-14 09:04:32 - app.http - INFO - [32m192.0.2.230 "GET /api/products/65251" 404 652 ms[0m
+2026-03-14 09:04:35 - app.http - INFO - [32m192.0.2.208 "GET /api/orders/97180" 200 632 ms[0m
+2026-03-14 09:04:38 - app.worker - INFO - [32mOrder 606983 processed: 8 item(s), total 394.40 EUR[0m
+2026-03-14 09:04:39 - app.worker - INFO - [32mOrder 437960 processed: 4 item(s), total 747.67 EUR[0m
+2026-03-14 09:04:39 - app.http - INFO - [32m192.0.2.88 "DELETE /api/products/32963" 200 390 ms[0m
+2026-03-14 09:04:40 - app.worker - INFO - [32mOrder 440802 processed: 3 item(s), total 440.86 EUR[0m
+2026-03-14 09:04:43 - app.cache - DEBUG - [36mCache hit ratio 78.8% over last 60 s[0m
+2026-03-14 09:04:45 - app.db - DEBUG - [36mQuery executed in 23.7 ms (5 rows)[0m
+2026-03-14 09:04:48 - app.http - WARNING - [33mRetrying payment provider call (attempt 2 of 5)[0m
+2026-03-14 09:04:51 - app.http - INFO - [32m192.0.2.116 "GET /api/customers/32499" 200 504 ms[0m
+2026-03-14 09:04:52 - app.http - INFO - [32m192.0.2.150 "GET /api/products" 200 681 ms[0m
+2026-03-14 09:04:56 - app.worker - INFO - [32mOrder 656711 processed: 6 item(s), total 385.39 EUR[0m
+2026-03-14 09:04:57 - app.worker - INFO - [32mOrder 468900 processed: 12 item(s), total 410.64 EUR[0m
+2026-03-14 09:05:00 - app.http - INFO - [32m192.0.2.245 "GET /api/orders" 200 550 ms[0m
+2026-03-14 09:05:02 - app.db - DEBUG - [36mQuery executed in 16.5 ms (378 rows)[0m
+2026-03-14 09:05:03 - app.http - WARNING - [33m192.0.2.51 "GET /api/customers/69765" 404 854 ms[0m
+2026-03-14 09:05:05 - app.http - INFO - [32m192.0.2.143 "GET /api/orders" 200 57 ms[0m
+2026-03-14 09:05:08 - app.db - DEBUG - [36mQuery executed in 11.0 ms (444 rows)[0m
+2026-03-14 09:05:10 - app.worker - INFO - [32mOrder 112861 processed: 10 item(s), total 259.19 EUR[0m
+2026-03-14 09:05:10 - app.http - INFO - [32m192.0.2.212 "GET /api/orders/7734" 304 118 ms[0m
+2026-03-14 09:05:12 - app.http - INFO - [32m192.0.2.209 "GET /api/orders" 200 154 ms[0m
+2026-03-14 09:05:13 - app.http - WARNING - [33mRetrying payment provider call (attempt 2 of 5)[0m
+2026-03-14 09:05:15 - app.worker - INFO - [32mOrder 536390 processed: 10 item(s), total 537.93 EUR[0m
+2026-03-14 09:05:17 - app.http - INFO - [32m192.0.2.152 "GET /api/customers/50856" 200 882 ms[0m
+2026-03-14 09:05:20 - app.http - INFO - [32m192.0.2.55 "GET /api/customers/8894" 201 783 ms[0m
+2026-03-14 09:05:20 - app.http - INFO - [32m192.0.2.42 "GET /health" 200 78 ms[0m
+2026-03-14 09:05:21 - app.http - INFO - [32m192.0.2.182 "GET /health" 200 297 ms[0m
+2026-03-14 09:05:22 - app.db - DEBUG - [36mQuery executed in 38.8 ms (351 rows)[0m
+2026-03-14 09:05:24 - app.db - WARNING - [33mDeprecated API version 'v1' used by client 192.0.2.77[0m
+2026-03-14 09:05:27 - app.cache - DEBUG - [36mCache hit ratio 82.9% over last 60 s[0m
+2026-03-14 09:05:29 - app.http - INFO - [32m192.0.2.80 "POST /api/orders/35816" 200 813 ms[0m
+2026-03-14 09:05:31 - app.db - DEBUG - [36mQuery executed in 48.5 ms (147 rows)[0m
+2026-03-14 09:05:31 - app.http - WARNING - [33m192.0.2.140 "GET /health" 404 514 ms[0m
+2026-03-14 09:05:32 - app.worker - INFO - [32mOrder 553014 processed: 12 item(s), total 293.15 EUR[0m
+2026-03-14 09:05:35 - app.http - INFO - [32m192.0.2.197 "DELETE /api/orders/89381" 200 23 ms[0m
+2026-03-14 09:05:38 - app.cache - INFO - [32mCache hit ratio 72.1% over last 60 s[0m
+2026-03-14 09:05:41 - app.http - INFO - [32m192.0.2.113 "GET /api/customers/86394" 200 601 ms[0m
+2026-03-14 09:05:42 - app.cache - DEBUG - [36mCache hit ratio 84.2% over last 60 s[0m
+2026-03-14 09:05:45 - app.http - INFO - [32m192.0.2.75 "PUT /health" 200 509 ms[0m
+2026-03-14 09:05:47 - app.db - WARNING - [33mSlow request detected: 1,842 ms (threshold 1,000 ms)[0m
+2026-03-14 09:05:50 - app.http - INFO - [32m192.0.2.133 "GET /api/products" 204 887 ms[0m
+2026-03-14 09:05:52 - app.worker - ERROR - [31mFailed to process order 789606[0m
+Traceback (most recent call last):
+  File "worker/processor.py", line 118, in process_order
+    invoice = billing.create_invoice(order)
+  File "billing/invoices.py", line 54, in create_invoice
+    tax_rate = TAX_RATES[order.country_code]
+KeyError: 'AQ'
+2026-03-14 09:05:55 - app.http - INFO - [32m192.0.2.115 "GET /api/orders/68952" 201 642 ms[0m
+2026-03-14 09:05:56 - app.http - INFO - [32m192.0.2.126 "GET /api/products" 200 717 ms[0m
+2026-03-14 09:05:58 - app.http - INFO - [32m192.0.2.5 "DELETE /health" 200 566 ms[0m
+2026-03-14 09:06:00 - app.http - INFO - [32m192.0.2.41 "GET /api/orders/15871" 200 854 ms[0m
+2026-03-14 09:06:03 - app.worker - WARNING - [33mDeprecated API version 'v1' used by client 192.0.2.77[0m
+2026-03-14 09:06:07 - app.http - INFO - [32m192.0.2.50 "GET /api/products/62894" 200 394 ms[0m
+2026-03-14 09:06:08 - app.worker - INFO - [32mOrder 882544 processed: 3 item(s), total 777.44 EUR[0m
+2026-03-14 09:06:12 - app.db - DEBUG - [36mQuery executed in 72.7 ms (174 rows)[0m
+2026-03-14 09:06:13 - app.cache - DEBUG - [36mCache hit ratio 94.0% over last 60 s[0m
+2026-03-14 09:06:16 - app.db - DEBUG - [36mQuery executed in 71.2 ms (296 rows)[0m
+2026-03-14 09:06:17 - app.worker - INFO - [32mOrder 255813 processed: 8 item(s), total 486.49 EUR[0m
+2026-03-14 09:06:20 - app.http - INFO - [32m192.0.2.253 "GET /api/customers/50441" 200 195 ms[0m
+2026-03-14 09:06:23 - app.http - INFO - [32m192.0.2.123 "PUT /api/products/31613" 200 764 ms[0m
+2026-03-14 09:06:25 - scheduler - INFO - [32mJob 'export_daily_report' finished: orders_eu_2026-03-13_part_1.csv[0m
+2026-03-14 09:06:25 - app.worker - ERROR - [31mFailed to process order 930884[0m
+Traceback (most recent call last):
+  File "worker/processor.py", line 118, in process_order
+    invoice = billing.create_invoice(order)
+  File "billing/invoices.py", line 54, in create_invoice
+    tax_rate = TAX_RATES[order.country_code]
+KeyError: 'AQ'
+2026-03-14 09:06:28 - app.worker - INFO - [32mOrder 138817 processed: 3 item(s), total 454.04 EUR[0m
+2026-03-14 09:06:31 - app.http - WARNING - [33m192.0.2.186 "GET /api/orders" 400 17 ms[0m
+2026-03-14 09:06:34 - app.db - DEBUG - [36mQuery executed in 13.4 ms (240 rows)[0m
+2026-03-14 09:06:37 - app.worker - ERROR - [31mFailed to process order 455007[0m
+Traceback (most recent call last):
+  File "worker/processor.py", line 118, in process_order
+    invoice = billing.create_invoice(order)
+  File "billing/invoices.py", line 54, in create_invoice
+    tax_rate = TAX_RATES[order.country_code]
+KeyError: 'AQ'
+2026-03-14 09:06:40 - app.http - INFO - [32m192.0.2.162 "DELETE /api/orders" 200 326 ms[0m
+2026-03-14 09:06:44 - scheduler - INFO - [32mJob 'export_daily_report' finished: orders_eu_2026-03-13_part_1.csv[0m
+2026-03-14 09:06:47 - app.worker - INFO - [32mOrder 747453 processed: 2 item(s), total 214.88 EUR[0m
+2026-03-14 09:06:48 - app.http - WARNING - [33mSlow request detected: 1,842 ms (threshold 1,000 ms)[0m
+2026-03-14 09:06:51 - app.worker - ERROR - [31mFailed to process order 897305[0m
+Traceback (most recent call last):
+  File "worker/processor.py", line 118, in process_order
+    invoice = billing.create_invoice(order)
+  File "billing/invoices.py", line 54, in create_invoice
+    tax_rate = TAX_RATES[order.country_code]
+KeyError: 'AQ'
+2026-03-14 09:06:52 - scheduler - INFO - [32mJob 'export_daily_report' finished: orders_eu_2026-03-13_part_1.csv[0m
+2026-03-14 09:06:53 - app.db - DEBUG - [36mQuery executed in 76.8 ms (23 rows)[0m
+2026-03-14 09:06:55 - app.cache - DEBUG - [36mCache hit ratio 81.0% over last 60 s[0m
+2026-03-14 09:06:55 - app.http - INFO - [32m192.0.2.46 "GET /api/customers/55008" 204 176 ms[0m
+2026-03-14 09:06:57 - app.worker - INFO - [32mOrder 501126 processed: 10 item(s), total 615.72 EUR[0m
+2026-03-14 09:06:58 - scheduler - INFO - [32mJob 'cleanup_expired_sessions' finished: 37 sessions removed[0m
+2026-03-14 09:06:58 - app.worker - INFO - [32mOrder 366314 processed: 8 item(s), total 233.25 EUR[0m
+2026-03-14 09:07:02 - scheduler - INFO - [32mJob 'export_daily_report' finished: orders_eu_2026-03-13_part_1.csv[0m
+2026-03-14 09:07:04 - app.http - INFO - [32m192.0.2.78 "GET /api/customers/21706" 404 603 ms[0m
+2026-03-14 09:07:05 - app.db - DEBUG - [36mQuery executed in 39.0 ms (154 rows)[0m
+2026-03-14 09:07:08 - app.db - CRITICAL - [1;31mLost connection to database; reconnecting in 5 s[0m
+2026-03-14 09:07:10 - app.db - INFO - [32mReconnected to database 'orders'[0m
+2026-03-14 09:07:10 - app.http - INFO - [32m192.0.2.77 "GET /api/products/75963" 200 718 ms[0m
+2026-03-14 09:07:11 - app.worker - ERROR - [31mFailed to process order 790203[0m
+Traceback (most recent call last):
+  File "worker/processor.py", line 118, in process_order
+    invoice = billing.create_invoice(order)
+  File "billing/invoices.py", line 54, in create_invoice
+    tax_rate = TAX_RATES[order.country_code]
+KeyError: 'ZZ'
+2026-03-14 09:07:15 - app.http - INFO - [32m192.0.2.233 "DELETE /health" 201 854 ms[0m
+2026-03-14 09:07:18 - app.http - INFO - [32m192.0.2.66 "POST /api/orders/80569" 200 637 ms[0m
+2026-03-14 09:07:21 - app.db - DEBUG - [36mQuery executed in 65.3 ms (348 rows)[0m
+2026-03-14 09:07:24 - app.http - INFO - [32m192.0.2.10 "GET /api/orders" 200 453 ms[0m
+2026-03-14 09:07:24 - app.http - INFO - [32m192.0.2.53 "PUT /api/orders/12813" 201 181 ms[0m
+2026-03-14 09:07:28 - app.cache - DEBUG - [36mCache hit ratio 85.9% over last 60 s[0m
+2026-03-14 09:07:31 - app.http - INFO - [32m192.0.2.193 "PUT /api/orders/34681" 404 304 ms[0m
+2026-03-14 09:07:33 - app.http - INFO - [32m192.0.2.174 "POST /api/orders" 304 743 ms[0m
+2026-03-14 09:07:34 - app.worker - ERROR - [31mFailed to process order 943671[0m
+Traceback (most recent call last):
+  File "worker/processor.py", line 118, in process_order
+    invoice = billing.create_invoice(order)
+  File "billing/invoices.py", line 54, in create_invoice
+    tax_rate = TAX_RATES[order.country_code]
+KeyError: 'AQ'
+2026-03-14 09:07:37 - app.http - INFO - [32m192.0.2.174 "GET /api/products/2824" 200 379 ms[0m
+2026-03-14 09:07:40 - app.db - DEBUG - [36mQuery executed in 49.8 ms (421 rows)[0m
+2026-03-14 09:07:42 - app.http - WARNING - [33mRetrying payment provider call (attempt 2 of 5)[0m
+2026-03-14 09:07:44 - app.http - INFO - [32m192.0.2.212 "POST /api/customers/43992" 200 652 ms[0m
+2026-03-14 09:07:47 - scheduler - INFO - [32mRunning job 'export_daily_report'[0m
+2026-03-14 09:07:48 - app.http - ERROR - [31m192.0.2.26 "PUT /api/orders/6943" 500 120 ms[0m
+2026-03-14 09:07:49 - scheduler - INFO - [32mJob 'cleanup_expired_sessions' finished: 37 sessions removed[0m
+2026-03-14 09:07:51 - app.worker - INFO - [32mOrder 803055 processed: 12 item(s), total 627.65 EUR[0m
+2026-03-14 09:07:53 - app.http - INFO - [32m192.0.2.215 "GET /health" 200 103 ms[0m
+2026-03-14 09:07:54 - app.worker - INFO - [32mOrder 393328 processed: 1 item(s), total 622.11 EUR[0m
+2026-03-14 09:07:57 - app.http - INFO - [32m192.0.2.232 "GET /api/orders/48537" 201 559 ms[0m
+2026-03-14 09:07:59 - app.http - INFO - [32m192.0.2.212 "GET /api/products/37160" 200 870 ms[0m
+2026-03-14 09:07:59 - app.http - WARNING - [33m192.0.2.203 "GET /api/orders/85109" 404 53 ms[0m
+2026-03-14 09:08:02 - app.cache - DEBUG - [36mCache hit ratio 72.9% over last 60 s[0m
+2026-03-14 09:08:03 - app.worker - INFO - [32mOrder 714867 processed: 4 item(s), total 731.87 EUR[0m
+2026-03-14 09:08:04 - app.http - INFO - [32m192.0.2.254 "GET /api/orders/79116" 304 150 ms[0m
+2026-03-14 09:08:07 - app.worker - INFO - [32mOrder 937302 processed: 3 item(s), total 103.27 EUR[0m
+2026-03-14 09:08:09 - app.http - INFO - [32m192.0.2.46 "POST /api/orders" 200 18 ms[0m
+2026-03-14 09:08:12 - app.http - INFO - [32m192.0.2.116 "GET /health" 201 489 ms[0m
+2026-03-14 09:08:15 - app.http - INFO - [32m192.0.2.13 "GET /api/customers/15293" 200 631 ms[0m
+2026-03-14 09:08:17 - app.cache - INFO - [32mCache hit ratio 85.6% over last 60 s[0m
+2026-03-14 09:08:20 - app.worker - INFO - [32mOrder 132663 processed: 1 item(s), total 897.74 EUR[0m
+2026-03-14 09:08:23 - app.http - WARNING - [33m192.0.2.232 "GET /health" 400 77 ms[0m
+2026-03-14 09:08:24 - app.http - INFO - [32m192.0.2.85 "GET /api/orders/37046" 200 731 ms[0m
+2026-03-14 09:08:26 - app.db - CRITICAL - [1;31mLost connection to database; reconnecting in 5 s[0m
+2026-03-14 09:08:28 - app.db - INFO - [32mReconnected to database 'orders'[0m
+2026-03-14 09:08:30 - app.worker - INFO - [32mOrder 734836 processed: 7 item(s), total 93.66 EUR[0m
+2026-03-14 09:08:32 - app.http - INFO - [32m192.0.2.112 "DELETE /health" 201 222 ms[0m
+2026-03-14 09:08:34 - scheduler - INFO - [32mJob 'export_daily_report' finished: orders_eu_2026-03-13_part_1.csv[0m
+2026-03-14 09:08:34 - app.cache - DEBUG - [36mCache hit ratio 82.6% over last 60 s[0m
+2026-03-14 09:08:34 - app.http - WARNING - [33m192.0.2.238 "GET /api/products" 404 705 ms[0m
+2026-03-14 09:08:37 - app.cache - DEBUG - [36mCache hit ratio 83.1% over last 60 s[0m
+2026-03-14 09:08:38 - app.db - DEBUG - [36mQuery executed in 69.1 ms (284 rows)[0m
+2026-03-14 09:08:38 - app.worker - INFO - [32mOrder 688866 processed: 9 item(s), total 299.70 EUR[0m
+2026-03-14 09:08:40 - app.http - WARNING - [33m192.0.2.249 "GET /health" 400 54 ms[0m
+2026-03-14 09:08:40 - app.http - INFO - [32m192.0.2.218 "GET /api/customers/67507" 200 231 ms[0m
+2026-03-14 09:08:42 - app.http - INFO - [32m192.0.2.208 "GET /api/customers/49176" 200 233 ms[0m
+2026-03-14 09:08:44 - app.cache - INFO - [32mCache hit ratio 88.2% over last 60 s[0m
+2026-03-14 09:08:45 - app.worker - INFO - [32mOrder 738577 processed: 11 item(s), total 746.54 EUR[0m
+2026-03-14 09:08:46 - app.http - INFO - [32m192.0.2.224 "PUT /api/products" 200 187 ms[0m
+2026-03-14 09:08:49 - app.worker - INFO - [32mOrder 520252 processed: 2 item(s), total 131.83 EUR[0m
+2026-03-14 09:08:51 - app.worker - ERROR - [31mFailed to process order 196214[0m
+Traceback (most recent call last):
+  File "worker/processor.py", line 118, in process_order
+    invoice = billing.create_invoice(order)
+  File "billing/invoices.py", line 54, in create_invoice
+    tax_rate = TAX_RATES[order.country_code]
+KeyError: 'AQ'
+2026-03-14 09:08:54 - app.http - INFO - [32m192.0.2.85 "GET /api/products/60460" 200 740 ms[0m
+2026-03-14 09:08:58 - app.db - WARNING - [33mSlow request detected: 1,842 ms (threshold 1,000 ms)[0m
+2026-03-14 09:09:00 - app.http - INFO - [32m192.0.2.115 "GET /api/orders/99885" 200 280 ms[0m
+2026-03-14 09:09:02 - app.http - INFO - [32m192.0.2.31 "GET /api/customers/58939" 200 526 ms[0m
+2026-03-14 09:09:02 - app.http - INFO - [32m192.0.2.80 "GET /api/products" 200 685 ms[0m
+2026-03-14 09:09:03 - app.http - INFO - [32m192.0.2.198 "GET /api/customers/8180" 200 218 ms[0m
+2026-03-14 09:09:03 - app.db - DEBUG - [36mQuery executed in 24.8 ms (61 rows)[0m
+2026-03-14 09:09:05 - app.worker - INFO - [32mOrder 551574 processed: 3 item(s), total 120.48 EUR[0m
+2026-03-14 09:09:07 - app.db - DEBUG - [36mQuery executed in 42.7 ms (426 rows)[0m
+2026-03-14 09:09:11 - app.cache - DEBUG - [36mCache hit ratio 82.1% over last 60 s[0m
+2026-03-14 09:09:13 - app.http - INFO - [32m192.0.2.105 "PUT /api/orders" 200 589 ms[0m
+2026-03-14 09:09:17 - app.worker - INFO - [32mOrder 403578 processed: 2 item(s), total 367.09 EUR[0m
+2026-03-14 09:09:18 - app.http - INFO - [32m192.0.2.29 "PUT /api/customers/61305" 200 866 ms[0m
+2026-03-14 09:09:19 - app.http - INFO - [32m192.0.2.88 "GET /api/products/69676" 304 765 ms[0m
+2026-03-14 09:09:21 - app.cache - INFO - [32mUnicode check: café, naïve, 東京, Ελληνικά, emoji ✅ 🚀[0m
+2026-03-14 09:09:24 - root - INFO - [32mShutdown requested (SIGTERM)[0m
+2026-03-14 09:09:25 - app.worker - DEBUG - [36mWorker 1 stopped[0m
+2026-03-14 09:09:25 - app.worker - DEBUG - [36mWorker 2 stopped[0m
+2026-03-14 09:09:27 - app.worker - DEBUG - [36mWorker 3 stopped[0m
+2026-03-14 09:09:30 - app.worker - DEBUG - [36mWorker 4 stopped[0m
+2026-03-14 09:09:30 - app.db - INFO - [32mConnection pool closed[0m
+2026-03-14 09:09:32 - root - INFO - [32mService stopped[0m
