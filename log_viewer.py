@@ -14,6 +14,7 @@ from collections import defaultdict
 from tkinter import filedialog, messagebox, ttk
 from tkinter import font as tkfont
 
+from file_drop import enable_file_drop
 from log_parser import LEVEL_ORDER, LogEntry, Style, load_file
 
 ALL_LOGGERS = "(all loggers)"
@@ -94,6 +95,8 @@ class LogViewer(tk.Tk):
         )
         self.text_frame.pack(side="top", fill="both", expand=True)
         self._bind_keys()
+        if enable_file_drop(self, self._on_files_dropped):
+            self.status_var.set("Open a log file with File > Open (Ctrl+O), or drop one onto this window")
 
         if path:
             self.after_idle(self.open_file, path)
@@ -113,7 +116,7 @@ class LogViewer(tk.Tk):
         # Tk uses the first image in the .ico (16 px) for the large icon too, so the taskbar and
         # Alt+Tab show it blurry. Load the sizes Windows asks for and set them on the window directly.
         import ctypes
-        user32 = ctypes.windll.user32
+        user32 = ctypes.WinDLL("user32")  # private instance so argtypes don't clash with file_drop
         user32.LoadImageW.restype = ctypes.c_void_p
         user32.LoadImageW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_uint,
                                       ctypes.c_int, ctypes.c_int, ctypes.c_uint]
@@ -292,6 +295,16 @@ class LogViewer(tk.Tk):
         )
         if path:
             self.open_file(path)
+
+    def _on_files_dropped(self, paths: list[str]) -> None:
+        files = [p for p in paths if os.path.isfile(p)]
+        if not files:
+            messagebox.showwarning("Log Viewer", "Drop a log file, not a folder.", parent=self)
+            return
+        # The viewer shows one file at a time; open the first one dropped.
+        self.open_file(files[0])
+        self.lift()
+        self.focus_force()
 
     def open_file(self, path: str) -> None:
         path = os.path.abspath(path)

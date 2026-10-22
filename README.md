@@ -1,4 +1,5 @@
 # log_viewer
+
 A simple GUI log viewer written in Python and Tkinter.
 
 It reads logs in the Python `logging` format `%(asctime)s - %(name)s - %(levelname)s - %(message)s`,
@@ -39,6 +40,7 @@ To open log files in the viewer from Explorer, use *Open with* > *Choose another
 
 - Columns for timestamp, logger, and level. ANSI colours in messages are rendered and the escape codes are hidden.
 - Warning, error, and critical rows are highlighted.
+- Open a file by dropping it from Explorer onto the window (Windows only), or onto `LogViewer.exe` itself.
 - Lines that don't start with a timestamp (tracebacks, etc.) are kept with the entry above them.
 - Filter by level (with counts, plus Select All / Select None) and by logger.
 - Search as you type, as plain text or regex, optionally case sensitive. Next/previous with Enter / Shift+Enter or F3 / Shift+F3.
