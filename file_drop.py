@@ -77,9 +77,11 @@ def enable_file_drop(window: tk.Tk | tk.Toplevel, on_drop: Callable[[list[str]],
         return user32.CallWindowProcW(old_proc, hwnd_, msg, wparam, lparam)
 
     def deliver_drops():
-        while pending:
-            on_drop(pending.pop(0))
-        window.after(DROP_POLL_MS, deliver_drops)
+        try:
+            while pending:
+                on_drop(pending.pop(0))
+        finally:  # keep polling even if on_drop raised
+            window.after(DROP_POLL_MS, deliver_drops)
 
     old_proc = user32.SetWindowLongPtrW(hwnd, GWLP_WNDPROC, ctypes.cast(window_proc, ctypes.c_void_p))
     if not old_proc:

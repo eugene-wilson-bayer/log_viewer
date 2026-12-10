@@ -8,6 +8,7 @@ continuations of the previous entry.
 
 from __future__ import annotations
 
+import datetime
 import re
 from dataclasses import dataclass, field
 from functools import cached_property, lru_cache
@@ -17,10 +18,18 @@ LINE_RE = re.compile(
     r" - (?P<logger>.*?) - (?P<level>[A-Za-z]+) - (?P<message>.*)$"
 )
 
+# A date and/or time typed by the user: "2026-10-16 14:05:30.250", "2026-10-16", "14:05", ...
+TIME_INPUT_RE = re.compile(
+    r"^(?P<date>\d{4}-\d{2}-\d{2})?[ T]*"
+    r"(?:(?P<hour>\d{1,2}):(?P<minute>\d{2})(?::(?P<second>\d{2}(?:[.,]\d+)?))?)?$"
+)
+
 # With ESC any parameter list is accepted; without it, require digits to avoid eating text like "[m".
 SGR_RE = re.compile(r"\x1b\[([\d;]*)m|\[(\d+(?:;\d+)*)m")
 
 LEVEL_ORDER = ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
+# Other spellings of those levels, used by other logging libraries.
+LEVEL_ALIASES = {"TRACE": "DEBUG", "WARN": "WARNING", "ERR": "ERROR", "CRIT": "CRITICAL", "FATAL": "CRITICAL"}
 
 # Palette tuned for readability on a white background.
 BASIC_COLORS = ["#000000", "#cd3131", "#00a000", "#949800", "#0451a5", "#bc05bc", "#0598bc", "#555555"]
@@ -39,12 +48,16 @@ class LogEntry:
     line_no: int  # 1-based line number where the entry starts
     timestamp: str
     logger: str
-    level: str
+    level: str  # as written in the file
     raw_message: str  # may contain ANSI codes and newlines
     message: str = field(init=False)
+    severity: str = field(init=False)  # level with aliases mapped to the names in LEVEL_ORDER
+    time_key: str = field(init=False)  # timestamp as "YYYY-MM-DD HH:MM:SS.fff", which sorts as a string
 
     def __post_init__(self) -> None:
         self.message = strip_ansi(self.raw_message)
+        self.severity = LEVEL_ALIASES.get(self.level, self.level)
+        self.time_key = self.timestamp.replace("T", " ").replace(",", ".")
 
     @cached_property
     def segments(self) -> list[tuple[str, Style]]:
@@ -57,6 +70,38 @@ class LogEntry:
         if not self.timestamp:
             return self.message
         return f"{self.timestamp} - {self.logger} - {self.level} - {self.message}"
+
+
+def parse_time_input(text: str) -> tuple[str | None, str]:
+    """Parse a date and/or time typed by the user (see TIME_INPUT_RE).
+
+    Returns (date, time) in the form used by LogEntry.time_key, to the precision given: date is
+    None if only a time was given, and time is "" if only a date was given.
+    Raises ValueError if text isn't a date or time.
+    """
+    match = TIME_INPUT_RE.match(text.strip())
+    valid = bool(match and (match["date"] or match["hour"]))
+    if valid and match["date"]:
+        try:
+            datetime.date.fromisoformat(match["date"])
+        except ValueError:
+            valid = False
+    if valid and match["hour"]:
+        valid = (int(match["hour"]) <= 23 and int(match["minute"]) <= 59
+                 and (not match["second"] or int(match["second"][:2]) <= 59))
+    if not valid:
+        raise ValueError(f"{text.strip()!r} is not a time; use YYYY-MM-DD HH:MM:SS, HH:MM or YYYY-MM-DD")
+    time = ""
+    if match["hour"]:
+        time = f"{int(match['hour']):02d}:{match['minute']}"
+        if match["second"]:
+            time += ":" + match["second"].replace(",", ".")
+    return match["date"], time
+
+
+def make_time_key(date: str, time: str) -> str:
+    """Join a date and a (possibly empty) time from parse_time_input into a LogEntry.time_key prefix."""
+    return f"{date} {time}" if time else date
 
 
 def strip_ansi(text: str) -> str:
@@ -170,5 +215,6 @@ def parse_lines(lines) -> list[LogEntry]:
 
 
 def load_file(path: str) -> list[LogEntry]:
-    with open(path, encoding="utf-8", errors="replace") as f:
+    # utf-8-sig drops the byte order mark that some Windows tools write at the start of the file.
+    with open(path, encoding="utf-8-sig", errors="replace") as f:
         return parse_lines(f.read().split("\n"))

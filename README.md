@@ -42,9 +42,15 @@ To open log files in the viewer from Explorer, use *Open with* > *Choose another
 - Warning, error, and critical rows are highlighted.
 - Open a file by dropping it from Explorer onto the window (Windows only), or onto `LogViewer.exe` itself.
 - Lines that don't start with a timestamp (tracebacks, etc.) are kept with the entry above them.
-- Filter by level (with counts, plus Select All / Select None) and by logger.
+- Filter by level (with counts, plus Select All / Select None) and by logger. `TRACE`, `WARN`, `ERR`, `CRIT` and `FATAL`
+  are grouped with `DEBUG`, `WARNING`, `ERROR` and `CRITICAL`.
 - Search as you type, as plain text or regex, optionally case sensitive. Next/previous with Enter / Shift+Enter or F3 / Shift+F3.
   "Only matching entries" hides entries that don't match.
+- Exclude: hide entries matching some text or a regex (e.g. noisy heartbeat lines).
+- Time range: show only entries between two times. Times can be `YYYY-MM-DD HH:MM:SS`, `HH:MM` or a date,
+  and the end is inclusive, so `to 14:05` includes 14:05:59. A time without a date uses the other box's date, or the log's
+  first date.
+- Go to time (Ctrl+G): jump to the first entry at or after a time. A time without a date uses the date of the entries in view.
 - Follow mode reloads the file as it grows, like `tail -f`.
 - Copy selected text to the clipboard with Ctrl+C, the right-click menu, or Edit > Copy. Ctrl+A selects everything shown.
 - Reload (F5), line wrapping, and zoom (Ctrl +/-/0 or Ctrl+mouse wheel).
